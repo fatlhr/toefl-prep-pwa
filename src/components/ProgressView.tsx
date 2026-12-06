@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import type { AttemptRecord, SectionKind } from "../types";
 import { roundHalf } from "../lib/scoring";
 import { exportAttemptsCsv, exportBackupJson, importBackupJson } from "../lib/backup";
+import { InfoTip } from "./InfoTip";
 import {
   BarChart3,
   CheckCircle2,
@@ -139,21 +140,49 @@ export function ProgressView({ attempts, targetBand, onRestored }: Props) {
         {/* Executive KPI Strip */}
         <div className="report-kpi-grid">
           <div className="report-kpi">
-            <span className="muted small">Overall Band (Estimasi)</span>
+            <span className="muted small kpi-label-row">
+              Overall Band (Estimasi)
+              <InfoTip
+                align="left"
+                label="Penjelasan Overall Band"
+                text="Rata-rata perkiraan skor dari keempat seksi (skala 1.0–6.0 format TOEFL iBT 2026). Ini estimasi latihan mandiri, bukan skor resmi ETS."
+              />
+            </span>
             <strong className="tabular kpi-val">
               {overallBand !== null ? overallBand.toFixed(1) : "—"}
             </strong>
           </div>
           <div className="report-kpi">
-            <span className="muted small">Target Band</span>
+            <span className="muted small kpi-label-row">
+              Target Band
+              <InfoTip
+                align="right"
+                label="Penjelasan Target Band"
+                text="Skor target yang ingin kamu capai. Bisa diubah kapan saja lewat tombol Pengaturan (ikon gerigi di pojok kanan atas)."
+              />
+            </span>
             <strong className="tabular kpi-val">{targetBand.toFixed(1)}</strong>
           </div>
           <div className="report-kpi">
-            <span className="muted small">Total Sesi Selesai</span>
+            <span className="muted small kpi-label-row">
+              Total Sesi Selesai
+              <InfoTip
+                align="left"
+                label="Penjelasan Total Sesi"
+                text="Jumlah total latihan dari Bank Soal maupun Simulasi Real yang sudah kamu selesaikan di perangkat ini."
+              />
+            </span>
             <strong className="tabular kpi-val">{attempts.length}</strong>
           </div>
           <div className="report-kpi">
-            <span className="muted small">Seksi Tercapai Target</span>
+            <span className="muted small kpi-label-row">
+              Seksi Tercapai Target
+              <InfoTip
+                align="right"
+                label="Penjelasan Seksi Tercapai Target"
+                text="Jumlah seksi (Reading, Listening, Speaking, Writing) yang skor terbarunya sudah menyamai atau melebihi Target Band kamu."
+              />
+            </span>
             <strong className="tabular kpi-val">
               {sectionStats.filter((s) => s.latest !== undefined && s.latest >= targetBand).length} / 4
             </strong>
@@ -166,6 +195,11 @@ export function ProgressView({ attempts, targetBand, onRestored }: Props) {
         <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", marginBottom: "0.9rem" }}>
           <BarChart3 size={19} style={{ color: "var(--bp-blue)" }} />
           <h3 style={{ margin: 0 }}>Ringkasan Performa per Seksi</h3>
+          <InfoTip
+            align="left"
+            label="Penjelasan Performa per Seksi"
+            text="Menampilkan skor Band terbaru dan rata-rata tiap seksi dibanding targetmu. Bar hijau berarti target sudah tercapai."
+          />
         </div>
 
         <div className="bank-grid" style={{ marginBottom: 0 }}>
@@ -214,7 +248,14 @@ export function ProgressView({ attempts, targetBand, onRestored }: Props) {
 
       {/* Category Accuracy */}
       <section className="card">
-        <h3 style={{ marginTop: 0 }}>Akurasi per Kategori Soal</h3>
+        <div style={{ display: "flex", alignItems: "center", gap: "0.45rem", marginBottom: "0.75rem" }}>
+          <h3 style={{ margin: 0 }}>Akurasi per Kategori Soal</h3>
+          <InfoTip
+            align="left"
+            label="Penjelasan Akurasi Kategori"
+            text="Persentase jawaban benar untuk tiap jenis soal (misal Complete the Words, Daily Life, Listen & Choose). Kategori paling atas adalah yang paling perlu kamu latih lagi."
+          />
+        </div>
         {categories.length === 0 ? (
           <p className="muted small">
             Belum ada rincian kategori. Selesaikan minimal 1 latihan Reading, Listening, atau
@@ -254,7 +295,14 @@ export function ProgressView({ attempts, targetBand, onRestored }: Props) {
 
       {/* Detailed Report Table */}
       <section className="card">
-        <h3 style={{ marginTop: 0 }}>Tabel Riwayat Skor Lengkap</h3>
+        <div style={{ display: "flex", alignItems: "center", gap: "0.45rem", marginBottom: "0.75rem" }}>
+          <h3 style={{ margin: 0 }}>Tabel Riwayat Skor Lengkap</h3>
+          <InfoTip
+            align="left"
+            label="Penjelasan Tabel Riwayat"
+            text="Daftar lengkap semua latihan yang tersimpan lokal di perangkatmu. Gunakan tombol Backup (.json) di atas agar progres aman jika cache browser dibersihkan."
+          />
+        </div>
         {attempts.length === 0 ? (
           <p className="muted small">Belum ada data latihan untuk ditampilkan.</p>
         ) : (

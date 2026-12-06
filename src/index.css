@@ -1761,6 +1761,86 @@ textarea:focus-visible {
   color: var(--ink);
 }
 
+.kpi-label-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  flex-wrap: wrap;
+}
+
+/* InfoTip (Hover on Desktop + Tap on Mobile) */
+.infotip-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.infotip-btn {
+  background: transparent;
+  border: none;
+  color: #64748b;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+
+.infotip-btn:hover,
+.infotip-wrap.open .infotip-btn {
+  color: var(--bp-blue);
+  background: var(--primary-soft);
+}
+
+.infotip-bubble {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  z-index: 60;
+  width: max-content;
+  max-width: min(260px, 72vw);
+  background: var(--ink);
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 400;
+  line-height: 1.45;
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+  box-shadow: 0 10px 20px rgba(15, 23, 42, 0.22);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(4px);
+  transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s ease;
+}
+
+.infotip-bubble.align-center {
+  left: 50%;
+  transform: translate(-50%, 4px);
+}
+
+.infotip-bubble.align-left {
+  left: 0;
+}
+
+.infotip-bubble.align-right {
+  right: 0;
+}
+
+.infotip-wrap.open .infotip-bubble {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.infotip-wrap.open .infotip-bubble.align-center {
+  transform: translate(-50%, 0);
+}
+
 .report-sec-box {
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
@@ -1799,7 +1879,8 @@ textarea:focus-visible {
 @media print {
   .topbar,
   .home-tabs,
-  .no-print {
+  .no-print,
+  .infotip-wrap {
     display: none !important;
   }
 
