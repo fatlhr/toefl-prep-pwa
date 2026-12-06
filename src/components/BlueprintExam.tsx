@@ -239,6 +239,9 @@ export function BlueprintExam({
     initialSession?.speakingTranscripts ?? {},
   );
   const [speakingAudioUrls, setSpeakingAudioUrls] = useState<Record<string, string>>({});
+  const [speechStatus, setSpeechStatus] = useState<
+    Record<string, { type: "listening" | "warn"; message: string } | null>
+  >({});
   const [recordingId, setRecordingId] = useState<string | null>(null);
   const recorderRef = useRef<SpeechRecorderSession | null>(null);
 
@@ -553,12 +556,20 @@ export function BlueprintExam({
       if (res.transcript) {
         setSpeakingTranscripts((p) => ({ ...p, [stepId]: res.transcript }));
       }
+      setSpeechStatus((p) => (p[stepId]?.type === "listening" ? { ...p, [stepId]: null } : p));
     } else if (!recordingId) {
       try {
         setRecordingId(stepId);
-        const sess = await startRecordingWithTranscript((live) => {
-          setSpeakingTranscripts((p) => ({ ...p, [stepId]: live }));
-        });
+        setSpeechStatus((p) => ({ ...p, [stepId]: null }));
+        setAiError((p) => ({ ...p, [stepId]: "" }));
+        const sess = await startRecordingWithTranscript(
+          (live) => {
+            setSpeakingTranscripts((p) => ({ ...p, [stepId]: live }));
+          },
+          (st) => {
+            setSpeechStatus((p) => ({ ...p, [stepId]: st }));
+          },
+        );
         recorderRef.current = sess;
       } catch (err) {
         setRecordingId(null);
@@ -1308,6 +1319,15 @@ export function BlueprintExam({
                       }))
                     }
                   />
+                  {speechStatus[currentStep.id] && (
+                    <div
+                      className={`status-banner ${
+                        speechStatus[currentStep.id]?.type === "listening" ? "ok" : "err"
+                      }`}
+                    >
+                      <span>{speechStatus[currentStep.id]?.message}</span>
+                    </div>
+                  )}
                 </div>
 
                 {/* Free Local Word-Match for Listen & Repeat */}
