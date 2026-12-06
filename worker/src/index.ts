@@ -14,13 +14,26 @@ interface EvaluateBody {
 }
 
 function corsHeaders(origin: string | null, allowedOrigin = "*"): Record<string, string> {
-  const allow =
-    allowedOrigin === "*" ? "*" : origin && origin.startsWith(allowedOrigin) ? origin : allowedOrigin;
+  if (allowedOrigin === "*") {
+    return {
+      "Access-Control-Allow-Origin": "*",
+      "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+      "Access-Control-Allow-Headers": "Content-Type, X-Access-Pin",
+      "Access-Control-Max-Age": "86400",
+    };
+  }
+  const allowedList = allowedOrigin
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
+  const matched = origin && allowedList.some((a) => origin === a || origin.startsWith(a));
+  const allow = matched && origin ? origin : allowedList[0] || "*";
   return {
     "Access-Control-Allow-Origin": allow,
     "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type, X-Access-Pin",
     "Access-Control-Max-Age": "86400",
+    Vary: "Origin",
   };
 }
 
