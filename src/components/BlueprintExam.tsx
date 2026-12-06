@@ -1425,6 +1425,47 @@ export function BlueprintExam({
         </section>
       </div>
 
+      {/* Mobile Sticky Bottom Exam Dock */}
+      <nav className="bp-mobile-dock" aria-label="Navigasi Ujian Mobile">
+        <button
+          type="button"
+          className="bp-dock-nav-btn"
+          disabled={stepIdx === 0}
+          onClick={() => setStepIdx((i) => Math.max(0, i - 1))}
+          aria-label="Soal Sebelumnya"
+        >
+          <ArrowLeft size={18} />
+        </button>
+
+        <button
+          type="button"
+          className="bp-dock-center"
+          onClick={() => setShowGrid(true)}
+          aria-label="Buka Navigator Soal"
+        >
+          <LayoutGrid size={14} />
+          <span className="tabular">
+            {stepIdx + 1} / {steps.length}
+          </span>
+        </button>
+
+        <button type="button" className="bp-dock-proceed" onClick={handleProceed}>
+          <span>
+            {stepIdx < steps.length - 1
+              ? "Proceed"
+              : mode === "simulation" &&
+                  adaptiveStage === "router" &&
+                  (currentSet.kind === "reading" || currentSet.kind === "listening") &&
+                  (currentSet.lowerModule || currentSet.upperModule)
+                ? "Stage 2"
+                : mode === "simulation" && sectionIdx < sets.length - 1
+                  ? "Next Sec"
+                  : "Finish"}
+          </span>
+          <ArrowRight size={16} />
+        </button>
+      </nav>
+
       {/* Question Navigator Modal */}
       {showGrid && (
         <div className="nav-grid-overlay" onClick={() => setShowGrid(false)}>
