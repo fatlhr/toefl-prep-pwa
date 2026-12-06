@@ -22,6 +22,7 @@ import {
   RotateCcw,
   Settings,
   Trash2,
+  X,
 } from "lucide-react";
 
 interface BeforeInstallPromptEvent extends Event {
@@ -47,6 +48,7 @@ export function App() {
   const [homeTab, setHomeTab] = useState<"simulation" | "bank" | "progress">("simulation");
   const [bankFilter, setBankFilter] = useState<"all" | SectionKind>("all");
   const [bankQuery, setBankQuery] = useState("");
+  const [installDismissed, setInstallDismissed] = useState(false);
 
   const [manifest, setManifest] = useState<SetManifestEntry[]>([]);
   const [attempts, setAttempts] = useState<AttemptRecord[]>([]);
@@ -113,7 +115,9 @@ export function App() {
         .filter((e): e is SetManifestEntry => Boolean(e));
 
       const fetched = await Promise.all(
-        pickedEntries.map((e) => fetch(`./data/${e.file}`).then((r) => r.json() as Promise<AnySet>)),
+        pickedEntries.map((e) =>
+          fetch(`./data/${e.file}`).then((r) => r.json() as Promise<AnySet>),
+        ),
       );
 
       const nextRecent = [...pickedEntries.map((e) => e.id), ...recent].slice(0, 24);
@@ -159,7 +163,11 @@ export function App() {
     const q = bankQuery.trim().toLowerCase();
     return manifest.filter((m) => {
       if (bankFilter !== "all" && m.kind !== bankFilter) return false;
-      if (q && !m.title.toLowerCase().includes(q) && !(m.subtitle || "").toLowerCase().includes(q)) {
+      if (
+        q &&
+        !m.title.toLowerCase().includes(q) &&
+        !(m.subtitle || "").toLowerCase().includes(q)
+      ) {
         return false;
       }
       return true;
@@ -219,21 +227,17 @@ export function App() {
 
   return (
     <div className="app-shell">
+      {/* Compact 1-row Topbar */}
       <header className="topbar">
         <button type="button" className="brand" onClick={() => setHomeTab("simulation")}>
           <span className="brand-mark">TOEFL</span>
-          <span>
-            <strong>iBT Practice PWA</strong>
-            <span className="brand-sub">Format 2026 • {manifest.length} Paket Soal</span>
+          <span className="brand-text">
+            <strong>TOEFL Prep</strong>
+            <span className="brand-sub">Format 2026 • {manifest.length} Paket</span>
           </span>
         </button>
 
         <div className="topbar-actions">
-          {installPrompt && (
-            <button type="button" className="btn teal small" onClick={handleInstallPwa}>
-              <Download size={15} /> Install
-            </button>
-          )}
           <button
             type="button"
             className={`status-chip ${aiReady ? "ok" : "warn"}`}
@@ -241,44 +245,56 @@ export function App() {
             title="Ubah Mode Akses (Guest / PIN)"
           >
             {aiReady ? <CheckCircle2 size={14} /> : <Lock size={14} />}
-            <span>{aiReady ? "Akses PIN (AI)" : "Guest Mode"}</span>
+            <span className="desktop-only">{aiReady ? "Akses PIN (AI)" : "Guest Mode"}</span>
+            <span className="mobile-only">{aiReady ? "AI" : "Guest"}</span>
           </button>
           <button
             type="button"
-            className="btn secondary small"
+            className="icon-btn topbar-settings-btn"
             onClick={() => setShowSettings(true)}
             aria-label="Pengaturan"
           >
-            <Settings size={15} />
+            <Settings size={18} />
           </button>
         </div>
       </header>
 
       <main className="main-container">
+        {/* Optional Dismissible PWA Install Banner */}
+        {installPrompt && !installDismissed && (
+          <div className="install-banner no-print">
+            <div className="install-banner-text">
+              <Download size={16} />
+              <span>Pasang sebagai aplikasi di HP/Desktop</span>
+            </div>
+            <div style={{ display: "flex", alignItems: "center", gap: "0.35rem" }}>
+              <button type="button" className="btn teal small" onClick={handleInstallPwa}>
+                Install
+              </button>
+              <button
+                type="button"
+                className="icon-btn"
+                onClick={() => setInstallDismissed(true)}
+                aria-label="Tutup banner install"
+              >
+                <X size={16} />
+              </button>
+            </div>
+          </div>
+        )}
+
         {/* Auto-Save Resume Banner */}
         {savedSession && (
-          <div
-            className="card"
-            style={{
-              marginBottom: "1.15rem",
-              background: "var(--primary-soft)",
-              borderColor: "#bfdbfe",
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-              gap: "1rem",
-              flexWrap: "wrap",
-            }}
-          >
+          <div className="resume-banner no-print">
             <div>
-              <strong>Sesi Sebelumnya Tersimpan</strong>
+              <strong>Lanjutkan Sesi Terakhir</strong>
               <div className="muted small">
                 {savedSession.mode === "simulation" ? "Simulasi Real" : "Bank Soal"} •{" "}
-                {savedSession.sets[savedSession.sectionIdx]?.kind.toUpperCase()} (Soal{" "}
+                {savedSession.sets[savedSession.sectionIdx]?.kind.toUpperCase()} (No.{" "}
                 {savedSession.stepIdx + 1})
               </div>
             </div>
-            <div style={{ display: "flex", gap: "0.5rem" }}>
+            <div style={{ display: "flex", gap: "0.45rem" }}>
               <button
                 type="button"
                 className="btn secondary small"
@@ -290,14 +306,14 @@ export function App() {
                 Buang
               </button>
               <button type="button" className="btn primary small" onClick={resumeSavedSession}>
-                <RotateCcw size={14} /> Lanjutkan Sesi
+                <RotateCcw size={14} /> Lanjut
               </button>
             </div>
           </div>
         )}
 
-        {/* Mode Switcher */}
-        <div className="home-tabs" role="tablist">
+        {/* Desktop Mode Switcher (Hidden on Mobile, replaced by Bottom Nav) */}
+        <div className="home-tabs desktop-only" role="tablist">
           <button
             type="button"
             role="tab"
@@ -328,68 +344,80 @@ export function App() {
         </div>
 
         {homeTab === "simulation" && (
-          <section className="card hero-card">
-            <div className="hero-left">
-              <h1>Simulasi Real TOEFL iBT (Format 2026)</h1>
-              <p className="muted">
-                Ujian berurutan sekali jalan dengan <strong>Adaptive Two-Stage</strong> pada
-                Reading &amp; Listening (Router → Lower/Upper Module), timer nyata, dan paket soal
-                acak berbeda tiap mulai sesi baru.
-              </p>
-
-              <div className="sim-flow-pills">
-                <span className="sim-step-pill">1. Reading (2-Stage)</span>
-                <span className="sim-step-pill">2. Listening (2-Stage)</span>
-                <span className="sim-step-pill">3. Speaking</span>
-                <span className="sim-step-pill">4. Writing</span>
+          <>
+            {/* Compact Band Summary Strip */}
+            <section className="score-strip">
+              <div className="score-strip-item">
+                <span className="muted small">Estimasi Band</span>
+                <strong className="score-strip-val tabular">
+                  {overallBand !== null ? overallBand.toFixed(1) : "—"}
+                </strong>
               </div>
+              <div className="score-strip-divider" />
+              <div className="score-strip-item">
+                <span className="muted small">Target</span>
+                <strong className="score-strip-val tabular">{settings.targetBand.toFixed(1)}</strong>
+              </div>
+              <div className="score-strip-divider" />
+              <div className="score-strip-item">
+                <span className="muted small">Latihan</span>
+                <strong className="score-strip-val tabular">{attempts.length}</strong>
+              </div>
+            </section>
 
-              <div
-                style={{
-                  display: "flex",
-                  gap: "0.75rem",
-                  flexWrap: "wrap",
-                  alignItems: "center",
-                  marginTop: "1rem",
-                }}
-              >
-                <button
-                  type="button"
-                  className="btn primary large"
-                  disabled={loadingExam || manifest.length === 0}
-                  onClick={startRealSimulation}
-                >
-                  <Play size={16} />
-                  {loadingExam ? "Menyiapkan Soal..." : "Mulai Simulasi Real Baru"}
-                </button>
+            {/* Clean Real Simulation Card */}
+            <section className="card hero-card">
+              <div className="hero-left">
+                <h1>Simulasi Real TOEFL iBT</h1>
+                <p className="muted hero-desc">
+                  Alur ujian 2026 berurutan dengan <strong>Adaptive 2-Stage</strong> (Reading &amp;
+                  Listening) dan paket soal acak baru tiap sesi.
+                </p>
 
-                {!aiReady && (
+                <div className="sim-flow-pills">
+                  <span className="sim-step-pill">1. Reading</span>
+                  <span className="sim-step-pill">2. Listening</span>
+                  <span className="sim-step-pill">3. Speaking</span>
+                  <span className="sim-step-pill">4. Writing</span>
+                </div>
+
+                <div className="hero-cta-row">
                   <button
                     type="button"
-                    className="btn secondary"
-                    onClick={() => setShowSettings(true)}
+                    className="btn primary large hero-primary-btn"
+                    disabled={loadingExam || manifest.length === 0}
+                    onClick={startRealSimulation}
                   >
-                    <Lock size={15} /> Punya PIN? Aktifkan AI
+                    <Play size={16} />
+                    {loadingExam ? "Menyiapkan Soal..." : "Mulai Simulasi Real"}
                   </button>
-                )}
-              </div>
-            </div>
 
-            <div className="band-box">
-              <span className="muted small">Estimasi Band</span>
-              <div className="band-big tabular">
-                {overallBand !== null ? overallBand.toFixed(1) : "—"}
+                  {!aiReady && (
+                    <button
+                      type="button"
+                      className="btn secondary hero-secondary-btn"
+                      onClick={() => setShowSettings(true)}
+                    >
+                      <Lock size={15} /> Aktifkan AI (PIN)
+                    </button>
+                  )}
+                </div>
               </div>
-              <span className="muted small tabular">
-                Target: {settings.targetBand.toFixed(1)}
-              </span>
-            </div>
-          </section>
+            </section>
+          </>
         )}
 
         {homeTab === "bank" && (
           <section style={{ marginBottom: "1.5rem" }}>
             <div className="bank-controls">
+              <input
+                type="search"
+                className="search-input"
+                placeholder="Cari topik atau kategori..."
+                value={bankQuery}
+                onChange={(e) => setBankQuery(e.target.value)}
+              />
+
               <div className="filter-pills">
                 {(
                   [
@@ -410,14 +438,6 @@ export function App() {
                   </button>
                 ))}
               </div>
-
-              <input
-                type="search"
-                className="search-input"
-                placeholder="Cari topik atau kategori..."
-                value={bankQuery}
-                onChange={(e) => setBankQuery(e.target.value)}
-              />
             </div>
 
             <div className="bank-grid">
@@ -431,11 +451,11 @@ export function App() {
                 >
                   <div>
                     <span className="pill">{entry.kind}</span>
-                    <div className="bank-card-title" style={{ marginTop: "0.45rem" }}>
+                    <div className="bank-card-title" style={{ marginTop: "0.4rem" }}>
                       {entry.title}
                     </div>
                     {entry.subtitle && (
-                      <div className="muted small" style={{ marginTop: "0.2rem" }}>
+                      <div className="muted small" style={{ marginTop: "0.18rem" }}>
                         {entry.subtitle}
                       </div>
                     )}
@@ -449,7 +469,7 @@ export function App() {
                     }}
                   >
                     <span className="muted small">
-                      <BookOpen size={13} style={{ verticalAlign: "middle" }} /> Mode Belajar
+                      <BookOpen size={13} style={{ verticalAlign: "middle" }} /> Belajar
                     </span>
                     <span className="go-label">Buka →</span>
                   </div>
@@ -470,46 +490,76 @@ export function App() {
           />
         )}
 
-        {/* Local History */}
-        <section className="card no-print">
-          <div className="history-head">
-            <h3>Riwayat Latihan &amp; Simulasi</h3>
-            {attempts.length > 0 && (
-              <button
-                type="button"
-                className="btn secondary small"
-                onClick={async () => {
-                  await clearAttempts();
-                  setAttempts([]);
-                }}
-              >
-                <Trash2 size={14} /> Hapus Riwayat
-              </button>
-            )}
-          </div>
-
-          {attempts.length === 0 ? (
-            <p className="muted small">
-              Belum ada riwayat. Coba <strong>Simulasi Real</strong> atau pilih materi di{" "}
-              <strong>Bank Soal</strong>!
-            </p>
-          ) : (
-            <div className="history-list">
-              {attempts.slice(0, 15).map((a) => (
-                <div key={a.id} className="history-row">
-                  <div>
-                    <span className="pill small">{a.section}</span> <strong>{a.title}</strong>
-                    <div className="muted small">
-                      {new Date(a.createdAt).toLocaleString("id-ID")} • {a.summaryText}
-                    </div>
-                  </div>
-                  <div className="band-pill tabular">Band {a.bandScore.toFixed(1)}</div>
-                </div>
-              ))}
+        {/* Local History (shown on Simulation tab only to keep Bank & Progress focused) */}
+        {homeTab === "simulation" && (
+          <section className="card no-print">
+            <div className="history-head">
+              <h3>Riwayat Terbaru</h3>
+              {attempts.length > 0 && (
+                <button
+                  type="button"
+                  className="btn secondary small"
+                  onClick={async () => {
+                    await clearAttempts();
+                    setAttempts([]);
+                  }}
+                >
+                  <Trash2 size={14} /> Hapus
+                </button>
+              )}
             </div>
-          )}
-        </section>
+
+            {attempts.length === 0 ? (
+              <p className="muted small" style={{ margin: 0 }}>
+                Belum ada riwayat. Mulai <strong>Simulasi Real</strong> atau pelajari paket di{" "}
+                <strong>Bank Soal</strong>.
+              </p>
+            ) : (
+              <div className="history-list">
+                {attempts.slice(0, 8).map((a) => (
+                  <div key={a.id} className="history-row">
+                    <div>
+                      <span className="pill small">{a.section}</span> <strong>{a.title}</strong>
+                      <div className="muted small">
+                        {new Date(a.createdAt).toLocaleString("id-ID")} • {a.summaryText}
+                      </div>
+                    </div>
+                    <div className="band-pill tabular">Band {a.bandScore.toFixed(1)}</div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </section>
+        )}
       </main>
+
+      {/* Native-style Mobile Bottom Navigation Bar */}
+      <nav className="mobile-bottom-nav no-print" aria-label="Navigasi Utama">
+        <button
+          type="button"
+          className={`mbn-item ${homeTab === "simulation" ? "active" : ""}`}
+          onClick={() => setHomeTab("simulation")}
+        >
+          <Play size={20} />
+          <span>Simulasi</span>
+        </button>
+        <button
+          type="button"
+          className={`mbn-item ${homeTab === "bank" ? "active" : ""}`}
+          onClick={() => setHomeTab("bank")}
+        >
+          <Library size={20} />
+          <span>Bank Soal</span>
+        </button>
+        <button
+          type="button"
+          className={`mbn-item ${homeTab === "progress" ? "active" : ""}`}
+          onClick={() => setHomeTab("progress")}
+        >
+          <BarChart3 size={20} />
+          <span>Progress</span>
+        </button>
+      </nav>
 
       {showSettings && (
         <SettingsModal

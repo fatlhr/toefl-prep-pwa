@@ -218,6 +218,7 @@ export function BlueprintExam({
 
   const [zoomLarge, setZoomLarge] = useState(false);
   const [showGrid, setShowGrid] = useState(false);
+  const [mobilePane, setMobilePane] = useState<"stimulus" | "question">("stimulus");
   const [flagged, setFlagged] = useState<Record<string, boolean>>(initialSession?.flagged ?? {});
   const [struck, setStruck] = useState<Record<string, boolean>>(initialSession?.struck ?? {});
   const [revealKey, setRevealKey] = useState(false);
@@ -795,6 +796,10 @@ export function BlueprintExam({
       ? `TOEFL iBT Real Simulation — ${currentSet.kind.toUpperCase()}${stageLabel}`
       : `${currentSet.kind.toUpperCase()}: ${currentSet.title}`;
 
+  const useMobilePaneToggle =
+    (currentSet.kind === "reading" && currentStep.right.kind === "mcq") ||
+    (currentSet.kind === "writing" && currentStep.right.kind === "essay");
+
   // Word-Match preview for Speaking Listen & Repeat
   const wordMatch =
     currentStep.right.kind === "speaking" &&
@@ -853,10 +858,15 @@ export function BlueprintExam({
           {mode === "bank" && (
             <button
               type="button"
-              className="btn secondary small"
+              className={`bp-tool-btn bp-key-btn ${revealKey ? "active" : ""}`}
               onClick={() => setRevealKey((r) => !r)}
+              title={revealKey ? "Sembunyikan Kunci" : "Lihat Kunci"}
+              aria-label={revealKey ? "Sembunyikan Kunci" : "Lihat Kunci"}
             >
-              <Eye size={14} /> {revealKey ? "Sembunyikan Kunci" : "Lihat Kunci"}
+              <Eye size={16} />
+              <span className="desktop-only" style={{ marginLeft: "0.35rem", fontSize: "0.82rem", fontWeight: 600 }}>
+                {revealKey ? "Tutup Kunci" : "Lihat Kunci"}
+              </span>
             </button>
           )}
           <div className={`bp-timer tabular ${secondsLeft <= 120 ? "low" : ""}`}>
@@ -868,9 +878,40 @@ export function BlueprintExam({
         </div>
       </header>
 
+      {/* Mobile 1-tap Switcher for Reading MCQ & Writing Essay (Zero nested scroll) */}
+      {useMobilePaneToggle && (
+        <div className="bp-mobile-switcher" role="tablist" aria-label="Pilih Tampilan">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={mobilePane === "stimulus"}
+            className={`bp-ms-btn ${mobilePane === "stimulus" ? "active" : ""}`}
+            onClick={() => setMobilePane("stimulus")}
+          >
+            {currentSet.kind === "reading" ? "Bacaan" : "Prompt"}
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={mobilePane === "question"}
+            className={`bp-ms-btn ${mobilePane === "question" ? "active" : ""}`}
+            onClick={() => setMobilePane("question")}
+          >
+            {currentSet.kind === "reading"
+              ? `Pertanyaan (${stepIdx + 1}/${steps.length})`
+              : "Tulis Jawaban"}
+          </button>
+        </div>
+      )}
+
       <div className="bp-split">
         {/* LEFT PANE */}
-        <section className="bp-pane bp-pane-left" aria-label="Materi Soal">
+        <section
+          className={`bp-pane bp-pane-left ${
+            useMobilePaneToggle && mobilePane !== "stimulus" ? "mobile-pane-hidden" : ""
+          }`}
+          aria-label="Materi Soal"
+        >
           <div className={`bp-pane-body ${zoomLarge ? "zoom-lg" : ""}`}>
             <span className="pill" style={{ marginBottom: "0.6rem" }}>
               {currentStep.taskLabel}
@@ -1010,7 +1051,12 @@ export function BlueprintExam({
         </section>
 
         {/* RIGHT PANE */}
-        <section className="bp-pane bp-pane-right" aria-label="Pertanyaan">
+        <section
+          className={`bp-pane bp-pane-right ${
+            useMobilePaneToggle && mobilePane !== "question" ? "mobile-pane-hidden" : ""
+          } ${currentStep.right.kind === "ctw" ? "mobile-ctw-compact" : ""}`}
+          aria-label="Pertanyaan"
+        >
           <div className={`bp-pane-body ${zoomLarge ? "zoom-lg" : ""}`}>
             <div className="bp-q-head">
               <span className="bp-q-label">
