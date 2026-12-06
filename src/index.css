@@ -802,14 +802,22 @@ textarea:focus-visible {
   .topbar {
     padding: 0.6rem 0.85rem;
     gap: 0.5rem;
+    flex-wrap: wrap;
   }
 
   .brand {
     gap: 0.5rem;
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  .brand > span:last-child {
+    min-width: 0;
+    overflow: hidden;
   }
 
   .brand strong {
-    font-size: 0.92rem;
+    font-size: 0.94rem;
     display: block;
     white-space: nowrap;
     overflow: hidden;
@@ -817,19 +825,26 @@ textarea:focus-visible {
   }
 
   .brand-sub {
-    font-size: 0.7rem;
+    font-size: 0.72rem;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
 
+  .topbar-actions {
+    width: 100%;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
   .status-chip {
-    padding: 0.3rem 0.6rem;
-    font-size: 0.75rem;
+    padding: 0.3rem 0.65rem;
+    font-size: 0.76rem;
   }
 
   .main-container {
-    padding: 1rem 0.85rem 2.5rem;
+    padding: 0.9rem 0.85rem 2.5rem;
   }
 
   .card {
@@ -837,20 +852,28 @@ textarea:focus-visible {
   }
 
   .home-tabs {
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     width: 100%;
     gap: 0.25rem;
+    padding: 0.25rem;
+    overflow: visible;
   }
 
   .home-tab {
-    flex: 1;
+    min-width: 0;
     justify-content: center;
-    padding: 0.45rem 0.4rem;
-    font-size: 0.78rem;
-    gap: 0.3rem;
+    padding: 0.45rem 0.25rem;
+    font-size: 0.74rem;
+    gap: 0.25rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .hero-card {
+    flex-direction: column;
+    align-items: stretch;
     gap: 1rem;
   }
 
@@ -859,11 +882,12 @@ textarea:focus-visible {
   }
 
   .hero-card h1 {
-    font-size: 1.28rem;
+    font-size: 1.25rem;
   }
 
   .band-box {
     width: 100%;
+    min-width: 0;
     padding: 0.75rem 1rem;
   }
 
