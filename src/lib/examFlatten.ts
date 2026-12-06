@@ -21,6 +21,7 @@ export interface ExamStep {
     passageLines?: string[];
     ctwPassage?: CtwPassage;
     audioSrc?: string;
+    audioLabel?: string;
     imageSrc?: string;
     transcript?: Array<{ speaker?: string; text: string }> | string;
     promptText?: string;
@@ -121,7 +122,7 @@ export function flattenReadingSet(set: ReadingSet): ExamStep[] {
 export function flattenListeningModule(mod: ListeningModule): ExamStep[] {
   const steps: ExamStep[] = [];
 
-  for (const lc of mod.listenChoose) {
+  mod.listenChoose.forEach((lc, idx) => {
     steps.push({
       id: lc.id,
       section: "listening",
@@ -130,6 +131,7 @@ export function flattenListeningModule(mod: ListeningModule): ExamStep[] {
         title: "Listen and Choose a Response",
         subtitle: "Putar audio di bawah ini, lalu pilih respons yang paling tepat.",
         audioSrc: `./data/audio/${lc.audio}`,
+        audioLabel: `Audio Soal ${idx + 1} dari ${mod.listenChoose.length}`,
         transcript: lc.utterance,
       },
       right: {
@@ -144,7 +146,7 @@ export function flattenListeningModule(mod: ListeningModule): ExamStep[] {
         },
       },
     });
-  }
+  });
 
   const groups = [
     { label: "Conversation", items: mod.conversations },
@@ -184,16 +186,18 @@ export function flattenListeningSet(set: ListeningSet): ExamStep[] {
 
 export function flattenSpeakingSet(set: SpeakingSet): ExamStep[] {
   const steps: ExamStep[] = [];
+  const lrItems = set.listenAndRepeat.items;
 
-  for (const item of set.listenAndRepeat.items) {
+  lrItems.forEach((item, idx) => {
     steps.push({
       id: item.id,
       section: "speaking",
-      taskLabel: "Listen & Repeat",
+      taskLabel: `Listen & Repeat (${idx + 1}/${lrItems.length})`,
       left: {
         title: set.listenAndRepeat.scenarioTitle,
         subtitle: set.listenAndRepeat.scenarioDescription,
         audioSrc: `./data/audio/${item.audio}`,
+        audioLabel: `Audio Kalimat ${idx + 1} dari ${lrItems.length}`,
         imageSrc: set.listenAndRepeat.imageFile
           ? `./data/${set.listenAndRepeat.imageFile}`
           : undefined,
@@ -201,23 +205,25 @@ export function flattenSpeakingSet(set: SpeakingSet): ExamStep[] {
       },
       right: {
         kind: "speaking",
-        stem: `Dengarkan kalimat di sebelah kiri, lalu rekam ulang dalam waktu ${item.responseWindowSec} detik.`,
+        stem: `Kalimat ${idx + 1}: Dengarkan audio di sebelah kiri, lalu rekam ulang dalam ${item.responseWindowSec} detik.`,
         speakingPrompt: set.listenAndRepeat.scenarioDescription,
         referenceSentence: item.sentence,
         responseWindowSec: item.responseWindowSec,
       },
     });
-  }
+  });
 
-  for (const q of set.interview.questions) {
+  const intQuestions = set.interview.questions;
+  intQuestions.forEach((q, idx) => {
     steps.push({
       id: q.id,
       section: "speaking",
-      taskLabel: "Take an Interview",
+      taskLabel: `Take an Interview (${idx + 1}/${intQuestions.length})`,
       left: {
         title: set.interview.scenarioTitle,
         subtitle: set.interview.intro,
         audioSrc: `./data/audio/${q.audio}`,
+        audioLabel: `Audio Pertanyaan ${idx + 1} dari ${intQuestions.length}`,
         transcript: q.question,
       },
       right: {
@@ -227,7 +233,7 @@ export function flattenSpeakingSet(set: SpeakingSet): ExamStep[] {
         responseWindowSec: q.responseWindowSec,
       },
     });
-  }
+  });
 
   return steps;
 }

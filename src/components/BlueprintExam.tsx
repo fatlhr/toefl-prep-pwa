@@ -219,6 +219,8 @@ export function BlueprintExam({
   const [zoomLarge, setZoomLarge] = useState(false);
   const [showGrid, setShowGrid] = useState(false);
   const [mobilePane, setMobilePane] = useState<"stimulus" | "question">("stimulus");
+  const [toast, setToast] = useState<string | null>(null);
+  const toastTimerRef = useRef<number | null>(null);
   const [flagged, setFlagged] = useState<Record<string, boolean>>(initialSession?.flagged ?? {});
   const [struck, setStruck] = useState<Record<string, boolean>>(initialSession?.struck ?? {});
   const [revealKey, setRevealKey] = useState(false);
@@ -534,9 +536,25 @@ export function BlueprintExam({
     }
   }
 
+  function showToast(msg: string) {
+    setToast(msg);
+    if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
+    toastTimerRef.current = window.setTimeout(() => setToast(null), 2000);
+  }
+
+  function goToStep(nextIdx: number, fromProceed = false) {
+    if (nextIdx < 0 || nextIdx >= steps.length) return;
+    if (mode === "bank") setRevealKey(false);
+    setStepIdx(nextIdx);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (fromProceed) {
+      showToast(`Tersimpan • Pindah ke Soal ${nextIdx + 1} dari ${steps.length}`);
+    }
+  }
+
   function handleProceed() {
     if (stepIdx < steps.length - 1) {
-      setStepIdx((i) => i + 1);
+      goToStep(stepIdx + 1, true);
     } else {
       void finishCurrentSection();
     }
@@ -1021,7 +1039,7 @@ export function BlueprintExam({
                 <div
                   style={{ display: "flex", alignItems: "center", gap: "0.45rem", fontWeight: 600 }}
                 >
-                  <Volume2 size={17} /> Putar Audio Stimulus
+                  <Volume2 size={17} /> {currentStep.left.audioLabel || "Putar Audio Stimulus"}
                 </div>
                 <audio key={currentStep.left.audioSrc} controls src={currentStep.left.audioSrc} />
               </div>
@@ -1460,18 +1478,29 @@ export function BlueprintExam({
               </div>
             )}
 
-            <button type="button" className="bp-proceed-btn" onClick={handleProceed}>
-              {stepIdx < steps.length - 1
-                ? "Proceed"
-                : mode === "simulation" &&
-                    adaptiveStage === "router" &&
-                    (currentSet.kind === "reading" || currentSet.kind === "listening") &&
-                    (currentSet.lowerModule || currentSet.upperModule)
-                  ? "Finish Router & Continue"
-                  : mode === "simulation" && sectionIdx < sets.length - 1
-                    ? "Finish Section & Proceed"
-                    : "Finish & View Score"}
-            </button>
+            <div className="bp-action-row">
+              {mode === "bank" && (
+                <button
+                  type="button"
+                  className="btn secondary"
+                  onClick={() => setRevealKey((r) => !r)}
+                >
+                  <Eye size={15} /> {revealKey ? "Tutup Kunci" : "Cek Jawaban"}
+                </button>
+              )}
+              <button type="button" className="bp-proceed-btn" onClick={handleProceed}>
+                {stepIdx < steps.length - 1
+                  ? `Lanjut ke Soal ${stepIdx + 2} →`
+                  : mode === "simulation" &&
+                      adaptiveStage === "router" &&
+                      (currentSet.kind === "reading" || currentSet.kind === "listening") &&
+                      (currentSet.lowerModule || currentSet.upperModule)
+                    ? "Selesai Router & Lanjut Stage 2 →"
+                    : mode === "simulation" && sectionIdx < sets.length - 1
+                      ? "Selesai Seksi & Lanjut →"
+                      : "Selesai & Lihat Skor"}
+              </button>
+            </div>
           </div>
 
           <div className="bp-pane-footer">
@@ -1482,7 +1511,7 @@ export function BlueprintExam({
               type="button"
               className="bp-nav-arrow"
               disabled={stepIdx >= steps.length - 1}
-              onClick={() => setStepIdx((i) => Math.min(steps.length - 1, i + 1))}
+              onClick={() => goToStep(stepIdx + 1)}
               aria-label="Soal Berikutnya"
             >
               <ArrowRight size={18} />
@@ -1491,13 +1520,21 @@ export function BlueprintExam({
         </section>
       </div>
 
+      {/* Transition Toast */}
+      {toast && (
+        <div className="bp-toast" role="status" aria-live="polite">
+          <CheckCircle2 size={15} />
+          <span>{toast}</span>
+        </div>
+      )}
+
       {/* Mobile Sticky Bottom Exam Dock */}
       <nav className="bp-mobile-dock" aria-label="Navigasi Ujian Mobile">
         <button
           type="button"
           className="bp-dock-nav-btn"
           disabled={stepIdx === 0}
-          onClick={() => setStepIdx((i) => Math.max(0, i - 1))}
+          onClick={() => goToStep(stepIdx - 1)}
           aria-label="Soal Sebelumnya"
         >
           <ArrowLeft size={18} />
@@ -1518,7 +1555,7 @@ export function BlueprintExam({
         <button type="button" className="bp-dock-proceed" onClick={handleProceed}>
           <span>
             {stepIdx < steps.length - 1
-              ? "Proceed"
+              ? `Soal ${stepIdx + 2}`
               : mode === "simulation" &&
                   adaptiveStage === "router" &&
                   (currentSet.kind === "reading" || currentSet.kind === "listening") &&
@@ -1526,7 +1563,7 @@ export function BlueprintExam({
                 ? "Stage 2"
                 : mode === "simulation" && sectionIdx < sets.length - 1
                   ? "Next Sec"
-                  : "Finish"}
+                  : "Selesai"}
           </span>
           <ArrowRight size={16} />
         </button>
