@@ -706,9 +706,152 @@ textarea:focus-visible {
     border-bottom: 1px solid var(--border);
   }
 
+  .bp-pane-left .bp-pane-body {
+    max-height: 44dvh;
+    overflow-y: auto;
+  }
+
   .bp-pane-body {
-    padding: 1.15rem 1rem;
+    padding: 1.05rem 0.95rem;
     overflow-y: visible;
+  }
+
+  .bp-pane-footer {
+    padding: 0 0.95rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .topbar {
+    padding: 0.6rem 0.85rem;
+    gap: 0.5rem;
+  }
+
+  .brand {
+    gap: 0.5rem;
+  }
+
+  .brand strong {
+    font-size: 0.92rem;
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .brand-sub {
+    font-size: 0.7rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .status-chip {
+    padding: 0.3rem 0.6rem;
+    font-size: 0.75rem;
+  }
+
+  .main-container {
+    padding: 1rem 0.85rem 2.5rem;
+  }
+
+  .card {
+    padding: 1rem 1rem;
+  }
+
+  .home-tabs {
+    display: flex;
+    width: 100%;
+    gap: 0.25rem;
+  }
+
+  .home-tab {
+    flex: 1;
+    justify-content: center;
+    padding: 0.45rem 0.4rem;
+    font-size: 0.78rem;
+    gap: 0.3rem;
+  }
+
+  .hero-card {
+    gap: 1rem;
+  }
+
+  .hero-left {
+    min-width: 0;
+  }
+
+  .hero-card h1 {
+    font-size: 1.28rem;
+  }
+
+  .band-box {
+    width: 100%;
+    padding: 0.75rem 1rem;
+  }
+
+  .bank-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search-input {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .bank-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .history-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.45rem;
+  }
+
+  /* Blueprint Exam Topbar 2-row clean mobile layout */
+  .bp-topbar {
+    height: auto;
+    min-height: 52px;
+    padding: 0.55rem 0.85rem;
+    flex-wrap: wrap;
+    row-gap: 0.45rem;
+  }
+
+  .bp-topbar-left {
+    flex: 1 1 100%;
+    justify-content: space-between;
+  }
+
+  .bp-exam-title {
+    font-size: 0.88rem;
+  }
+
+  .bp-topbar-right {
+    flex: 1 1 100%;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .bp-line-row {
+    grid-template-columns: 20px minmax(0, 1fr);
+    gap: 0.45rem;
+  }
+
+  .bp-proceed-btn {
+    width: 100%;
+  }
+
+  .report-actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.45rem;
+  }
+
+  .report-kpi-grid {
+    grid-template-columns: 1fr 1fr;
   }
 }
 
