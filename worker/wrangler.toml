@@ -4,6 +4,5 @@ main = "src/index.ts"
 compatibility_date = "2026-01-01"
 
 [vars]
-# Ganti dengan URL GitHub Pages kamu saat production, misal: "https://username.github.io"
-ALLOWED_ORIGIN = "*"
+ALLOWED_ORIGIN = "https://fatlhr.github.io"
 DEEPSEEK_MODEL = "deepseek-chat"
