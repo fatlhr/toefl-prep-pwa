@@ -1,0 +1,8 @@
+node_modules
+dist
+.env
+.env.local
+tsconfig.tsbuildinfo
+worker/.wrangler
+worker/node_modules
+.DS_Store

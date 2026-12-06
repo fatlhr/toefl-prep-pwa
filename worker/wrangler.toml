@@ -1,0 +1,9 @@
+name = "toefl-deepseek-proxy"
+account_id = "254d955cd354fb9fa6dc6ebfb34e3020"
+main = "src/index.ts"
+compatibility_date = "2026-01-01"
+
+[vars]
+# Ganti dengan URL GitHub Pages kamu saat production, misal: "https://username.github.io"
+ALLOWED_ORIGIN = "*"
+DEEPSEEK_MODEL = "deepseek-chat"

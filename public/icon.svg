@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#1a365d"/>
+  <rect x="44" y="44" width="424" height="424" rx="84" fill="none" stroke="#f6e05e" stroke-width="12" opacity="0.35"/>
+  <text x="256" y="235" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="118" fill="#ffffff" letter-spacing="4">TOEFL</text>
+  <text x="256" y="340" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="700" font-size="68" fill="#f6e05e" letter-spacing="8">iBT PWA</text>
+</svg>

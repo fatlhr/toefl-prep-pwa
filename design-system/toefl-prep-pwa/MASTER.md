@@ -1,0 +1,24 @@
+# TOEFL Prep PWA — Design System (Blueprint Minimalist Exam Interface)
+
+- **Reference:** Blueprint Prep Cross-Platform Exam Interface + UI/UX Pro Max (`Lexend` + `Source Sans 3`, WCAG AA light mode, 44px touch targets, semantic HTML).
+- **Canvas & Surfaces:**
+  - `--bg`: `#F8FAFC` (crisp, distraction-free exam paper)
+  - `--surface`: `#FFFFFF`
+  - `--surface-subtle`: `#F1F5F9`
+  - `--border`: `#E2E8F0`
+- **Ink & Brand:**
+  - `--ink`: `#0F172A`
+  - `--muted`: `#475569` (WCAG AA > 4.5:1 on `#FFFFFF` and `#F8FAFC`)
+  - `--primary`: `#1D4ED8` (Blueprint Cobalt)
+  - `--primary-soft`: `#EFF6FF`
+  - `--teal`: `#0D9488` (Mastery / Correct)
+  - `--amber`: `#D97706` (Flagged / Warning)
+  - `--red`: `#DC2626` (Error / Wrong)
+- **Typography:**
+  - Headings & UI controls: `Lexend`, sans-serif
+  - Long-form reading passages & body: `Source Sans 3`, sans-serif (`16px` base, `1.65` line-height)
+  - Timers & scores: `font-variant-numeric: tabular-nums`
+- **Accessibility & Motion:**
+  - Minimum `44px` height on interactive buttons/options
+  - Visible `:focus-visible` ring (`2px solid #1D4ED8`)
+  - Respects `prefers-reduced-motion: reduce`

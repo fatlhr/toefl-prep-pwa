@@ -1,0 +1,513 @@
+[
+  {
+    "id": "rd-04b2ae46",
+    "kind": "reading",
+    "title": "Balancing Peak and Off-Peak Train Fares",
+    "subtitle": "2 CTW • 3 Daily • 1 Academic",
+    "file": "sets/rd-04b2ae46.json"
+  },
+  {
+    "id": "rd-170e6bf3",
+    "kind": "reading",
+    "title": "How Urban Tree Canopy Gaps Affect Local Wind Corridors",
+    "subtitle": "2 CTW • 3 Daily • 1 Academic",
+    "file": "sets/rd-170e6bf3.json"
+  },
+  {
+    "id": "rd-1d6486b7",
+    "kind": "reading",
+    "title": "How Neighborhood Associations Shape Local Decisions",
+    "subtitle": "2 CTW • 3 Daily • 1 Academic",
+    "file": "sets/rd-1d6486b7.json"
+  },
+  {
+    "id": "rd-35c68bb3",
+    "kind": "reading",
+    "title": "Why Willpower Feels Different by Time of Day",
+    "subtitle": "2 CTW • 3 Daily • 1 Academic",
+    "file": "sets/rd-35c68bb3.json"
+  },
+  {
+    "id": "rd-47ae9ca3",
+    "kind": "reading",
+    "title": "Loyalty Programs in Small Retail Business",
+    "subtitle": "2 CTW • 3 Daily • 1 Academic",
+    "file": "sets/rd-47ae9ca3.json"
+  },
+  {
+    "id": "rd-6d02b750",
+    "kind": "reading",
+    "title": "How Small Manufacturers Adapted Shift Schedules to Retain Employees",
+    "subtitle": "2 CTW • 3 Daily • 1 Academic",
+    "file": "sets/rd-6d02b750.json"
+  },
+  {
+    "id": "rd-eef47b63",
+    "kind": "reading",
+    "title": "When Small Manufacturers Bring Production In-House",
+    "subtitle": "2 CTW • 3 Daily • 1 Academic",
+    "file": "sets/rd-eef47b63.json"
+  },
+  {
+    "id": "rd-efd07fb4",
+    "kind": "reading",
+    "title": "How Repeated Practice Builds Muscle Memory",
+    "subtitle": "2 CTW • 3 Daily • 1 Academic",
+    "file": "sets/rd-efd07fb4.json"
+  },
+  {
+    "id": "lsn-03948a55",
+    "kind": "listening",
+    "title": "Listening: life science",
+    "subtitle": "10 L&C • 3 Conv • 1 Talks",
+    "file": "sets/lsn-03948a55.json"
+  },
+  {
+    "id": "lsn-0488674a",
+    "kind": "listening",
+    "title": "Listening: social science",
+    "subtitle": "10 L&C • 3 Conv • 1 Talks",
+    "file": "sets/lsn-0488674a.json"
+  },
+  {
+    "id": "lsn-14659f38",
+    "kind": "listening",
+    "title": "Listening: physical science",
+    "subtitle": "10 L&C • 3 Conv • 1 Talks",
+    "file": "sets/lsn-14659f38.json"
+  },
+  {
+    "id": "lsn-23b1b036",
+    "kind": "listening",
+    "title": "Listening: social science",
+    "subtitle": "10 L&C • 3 Conv • 1 Talks",
+    "file": "sets/lsn-23b1b036.json"
+  },
+  {
+    "id": "lsn-24b8d4fa",
+    "kind": "listening",
+    "title": "Listening: organizational behavior",
+    "subtitle": "10 L&C • 3 Conv • 1 Talks",
+    "file": "sets/lsn-24b8d4fa.json"
+  },
+  {
+    "id": "lsn-2e77a970",
+    "kind": "listening",
+    "title": "Listening: life science",
+    "subtitle": "10 L&C • 3 Conv • 1 Talks",
+    "file": "sets/lsn-2e77a970.json"
+  },
+  {
+    "id": "lsn-6de33148",
+    "kind": "listening",
+    "title": "Listening: higher education studies",
+    "subtitle": "10 L&C • 3 Conv • 1 Talks",
+    "file": "sets/lsn-6de33148.json"
+  },
+  {
+    "id": "lsn-7c5cf3f6",
+    "kind": "listening",
+    "title": "Listening: life science",
+    "subtitle": "10 L&C • 3 Conv • 1 Talks",
+    "file": "sets/lsn-7c5cf3f6.json"
+  },
+  {
+    "id": "lsn-93ee51c8",
+    "kind": "listening",
+    "title": "Listening: social science",
+    "subtitle": "10 L&C • 3 Conv • 1 Talks",
+    "file": "sets/lsn-93ee51c8.json"
+  },
+  {
+    "id": "lsn-ac7788d4",
+    "kind": "listening",
+    "title": "Listening: environmental science",
+    "subtitle": "10 L&C • 3 Conv • 1 Talks",
+    "file": "sets/lsn-ac7788d4.json"
+  },
+  {
+    "id": "lsn-c2be0600",
+    "kind": "listening",
+    "title": "Listening: life science",
+    "subtitle": "10 L&C • 3 Conv • 1 Talks",
+    "file": "sets/lsn-c2be0600.json"
+  },
+  {
+    "id": "lsn-ed0a8e87",
+    "kind": "listening",
+    "title": "Listening: life science",
+    "subtitle": "10 L&C • 3 Conv • 1 Talks",
+    "file": "sets/lsn-ed0a8e87.json"
+  },
+  {
+    "id": "lsn-f88068ce",
+    "kind": "listening",
+    "title": "Listening: cognitive science",
+    "subtitle": "10 L&C • 3 Conv • 1 Talks",
+    "file": "sets/lsn-f88068ce.json"
+  },
+  {
+    "id": "lsn-fc96bdab",
+    "kind": "listening",
+    "title": "Listening: organizational psychology",
+    "subtitle": "10 L&C • 3 Conv • 1 Talks",
+    "file": "sets/lsn-fc96bdab.json"
+  },
+  {
+    "id": "spk-071d01af",
+    "kind": "speaking",
+    "title": "Roommate Move-In Walkthrough",
+    "subtitle": "7 Repeat • 4 Interview",
+    "file": "sets/spk-071d01af.json"
+  },
+  {
+    "id": "spk-09abaf50",
+    "kind": "speaking",
+    "title": "Blood Donation Station Orientation",
+    "subtitle": "7 Repeat • 4 Interview",
+    "file": "sets/spk-09abaf50.json"
+  },
+  {
+    "id": "spk-0d5886fd",
+    "kind": "speaking",
+    "title": "Campus Art Gallery Orientation",
+    "subtitle": "7 Repeat • 4 Interview",
+    "file": "sets/spk-0d5886fd.json"
+  },
+  {
+    "id": "spk-108394d6",
+    "kind": "speaking",
+    "title": "Moving Company Front Office Walkthrough",
+    "subtitle": "7 Repeat • 4 Interview",
+    "file": "sets/spk-108394d6.json"
+  },
+  {
+    "id": "spk-1866e2c0",
+    "kind": "speaking",
+    "title": "Diagnostic Bench Orientation",
+    "subtitle": "7 Repeat • 4 Interview",
+    "file": "sets/spk-1866e2c0.json"
+  },
+  {
+    "id": "spk-1ba26e29",
+    "kind": "speaking",
+    "title": "Orienting a New Writing Center Tutor",
+    "subtitle": "7 Repeat • 4 Interview",
+    "file": "sets/spk-1ba26e29.json"
+  },
+  {
+    "id": "spk-210471e3",
+    "kind": "speaking",
+    "title": "Radio Station Control Room Orientation",
+    "subtitle": "7 Repeat • 4 Interview",
+    "file": "sets/spk-210471e3.json"
+  },
+  {
+    "id": "spk-26132ac6",
+    "kind": "speaking",
+    "title": "Campus Food Pantry Volunteer Walkthrough",
+    "subtitle": "7 Repeat • 4 Interview",
+    "file": "sets/spk-26132ac6.json"
+  },
+  {
+    "id": "spk-29dc6236",
+    "kind": "speaking",
+    "title": "Welcoming a New Archive Volunteer",
+    "subtitle": "7 Repeat • 4 Interview",
+    "file": "sets/spk-29dc6236.json"
+  },
+  {
+    "id": "spk-307f62cd",
+    "kind": "speaking",
+    "title": "Lighting Booth Orientation",
+    "subtitle": "7 Repeat • 4 Interview",
+    "file": "sets/spk-307f62cd.json"
+  },
+  {
+    "id": "spk-3813889d",
+    "kind": "speaking",
+    "title": "Poll Worker Orientation",
+    "subtitle": "7 Repeat • 4 Interview",
+    "file": "sets/spk-3813889d.json"
+  },
+  {
+    "id": "spk-4272b8cc",
+    "kind": "speaking",
+    "title": "Costume and Prop Workshop Orientation",
+    "subtitle": "7 Repeat • 4 Interview",
+    "file": "sets/spk-4272b8cc.json"
+  },
+  {
+    "id": "spk-43ab8b09",
+    "kind": "speaking",
+    "title": "Campus Greenhouse Volunteer Walkthrough",
+    "subtitle": "7 Repeat • 4 Interview",
+    "file": "sets/spk-43ab8b09.json"
+  },
+  {
+    "id": "spk-49400fda",
+    "kind": "speaking",
+    "title": "Getting the Kitchen Ready for the Potluck",
+    "subtitle": "7 Repeat • 4 Interview",
+    "file": "sets/spk-49400fda.json"
+  },
+  {
+    "id": "spk-4a907eb5",
+    "kind": "speaking",
+    "title": "Soil Sample Intake Orientation",
+    "subtitle": "7 Repeat • 4 Interview",
+    "file": "sets/spk-4a907eb5.json"
+  },
+  {
+    "id": "wri-00c1e95f",
+    "kind": "writing",
+    "title": "Business 214: Work and Organizations",
+    "subtitle": "10 BAS • Email • Discussion",
+    "file": "sets/wri-00c1e95f.json"
+  },
+  {
+    "id": "wri-03fd69a4",
+    "kind": "writing",
+    "title": "Sociology of Everyday Life",
+    "subtitle": "10 BAS • Email • Discussion",
+    "file": "sets/wri-03fd69a4.json"
+  },
+  {
+    "id": "wri-1696d60a",
+    "kind": "writing",
+    "title": "Introduction to Museum Studies",
+    "subtitle": "10 BAS • Email • Discussion",
+    "file": "sets/wri-1696d60a.json"
+  },
+  {
+    "id": "wri-1da7837a",
+    "kind": "writing",
+    "title": "Introduction to Organizational Behavior",
+    "subtitle": "10 BAS • Email • Discussion",
+    "file": "sets/wri-1da7837a.json"
+  },
+  {
+    "id": "wri-2936d16f",
+    "kind": "writing",
+    "title": "Digital Media Production",
+    "subtitle": "10 BAS • Email • Discussion",
+    "file": "sets/wri-2936d16f.json"
+  },
+  {
+    "id": "wri-30b485f9",
+    "kind": "writing",
+    "title": "Introduction to Media Studies",
+    "subtitle": "10 BAS • Email • Discussion",
+    "file": "sets/wri-30b485f9.json"
+  },
+  {
+    "id": "wri-4313e236",
+    "kind": "writing",
+    "title": "Introduction to Environmental Data Science",
+    "subtitle": "10 BAS • Email • Discussion",
+    "file": "sets/wri-4313e236.json"
+  },
+  {
+    "id": "wri-550947bf",
+    "kind": "writing",
+    "title": "Cultural Heritage and Memory",
+    "subtitle": "10 BAS • Email • Discussion",
+    "file": "sets/wri-550947bf.json"
+  },
+  {
+    "id": "wri-6023c170",
+    "kind": "writing",
+    "title": "Media Ethics and Technology Policy",
+    "subtitle": "10 BAS • Email • Discussion",
+    "file": "sets/wri-6023c170.json"
+  },
+  {
+    "id": "wri-68e48fb1",
+    "kind": "writing",
+    "title": "Museum Studies and Public Engagement",
+    "subtitle": "10 BAS • Email • Discussion",
+    "file": "sets/wri-68e48fb1.json"
+  },
+  {
+    "id": "wri-6c0c961a",
+    "kind": "writing",
+    "title": "Higher Education Policy",
+    "subtitle": "10 BAS • Email • Discussion",
+    "file": "sets/wri-6c0c961a.json"
+  },
+  {
+    "id": "wri-6d6c11da",
+    "kind": "writing",
+    "title": "Foundations of Higher Education Policy",
+    "subtitle": "10 BAS • Email • Discussion",
+    "file": "sets/wri-6d6c11da.json"
+  },
+  {
+    "id": "wri-7024b060",
+    "kind": "writing",
+    "title": "Media and Technology Studies",
+    "subtitle": "10 BAS • Email • Discussion",
+    "file": "sets/wri-7024b060.json"
+  },
+  {
+    "id": "wri-736f2103",
+    "kind": "writing",
+    "title": "Health and Recreation Management",
+    "subtitle": "10 BAS • Email • Discussion",
+    "file": "sets/wri-736f2103.json"
+  },
+  {
+    "id": "wri-77a01da4",
+    "kind": "writing",
+    "title": "Archives and Cultural Heritage Studies",
+    "subtitle": "10 BAS • Email • Discussion",
+    "file": "sets/wri-77a01da4.json"
+  },
+  {
+    "id": "wri-77af733e",
+    "kind": "writing",
+    "title": "Introduction to Urban Studies",
+    "subtitle": "10 BAS • Email • Discussion",
+    "file": "sets/wri-77af733e.json"
+  },
+  {
+    "id": "wri-787b9d66",
+    "kind": "writing",
+    "title": "Urban Studies 210: Cities and Public Space",
+    "subtitle": "10 BAS • Email • Discussion",
+    "file": "sets/wri-787b9d66.json"
+  },
+  {
+    "id": "wri-79202972",
+    "kind": "writing",
+    "title": "Teaching and Learning in Higher Education",
+    "subtitle": "10 BAS • Email • Discussion",
+    "file": "sets/wri-79202972.json"
+  },
+  {
+    "id": "wri-7a20b90b",
+    "kind": "writing",
+    "title": "Sociology of Everyday Life",
+    "subtitle": "10 BAS • Email • Discussion",
+    "file": "sets/wri-7a20b90b.json"
+  },
+  {
+    "id": "wri-7d7e0b05",
+    "kind": "writing",
+    "title": "Introduction to Public History",
+    "subtitle": "10 BAS • Email • Discussion",
+    "file": "sets/wri-7d7e0b05.json"
+  },
+  {
+    "id": "wri-8a7f1e12",
+    "kind": "writing",
+    "title": "Biology 140: Ecology and Society",
+    "subtitle": "10 BAS • Email • Discussion",
+    "file": "sets/wri-8a7f1e12.json"
+  },
+  {
+    "id": "wri-8cf58f79",
+    "kind": "writing",
+    "title": "Introduction to Transport Planning",
+    "subtitle": "10 BAS • Email • Discussion",
+    "file": "sets/wri-8cf58f79.json"
+  },
+  {
+    "id": "wri-8f7e61bf",
+    "kind": "writing",
+    "title": "Urban Ecology",
+    "subtitle": "10 BAS • Email • Discussion",
+    "file": "sets/wri-8f7e61bf.json"
+  },
+  {
+    "id": "wri-90026a0d",
+    "kind": "writing",
+    "title": "Introduction to Urban Ecology",
+    "subtitle": "10 BAS • Email • Discussion",
+    "file": "sets/wri-90026a0d.json"
+  },
+  {
+    "id": "wri-91d6d3b8",
+    "kind": "writing",
+    "title": "Sociology 101: Everyday Life and Social Behavior",
+    "subtitle": "10 BAS • Email • Discussion",
+    "file": "sets/wri-91d6d3b8.json"
+  },
+  {
+    "id": "wri-aaa3d20f",
+    "kind": "writing",
+    "title": "Transportation and Society",
+    "subtitle": "10 BAS • Email • Discussion",
+    "file": "sets/wri-aaa3d20f.json"
+  },
+  {
+    "id": "wri-b5e4cabe",
+    "kind": "writing",
+    "title": "Introduction to Transportation Policy",
+    "subtitle": "10 BAS • Email • Discussion",
+    "file": "sets/wri-b5e4cabe.json"
+  },
+  {
+    "id": "wri-b91a8955",
+    "kind": "writing",
+    "title": "Principles of Management",
+    "subtitle": "10 BAS • Email • Discussion",
+    "file": "sets/wri-b91a8955.json"
+  },
+  {
+    "id": "wri-bbbfc85e",
+    "kind": "writing",
+    "title": "Introduction to Urban Planning",
+    "subtitle": "10 BAS • Email • Discussion",
+    "file": "sets/wri-bbbfc85e.json"
+  },
+  {
+    "id": "wri-bdbdd45c",
+    "kind": "writing",
+    "title": "Laboratory Science and Sustainability",
+    "subtitle": "10 BAS • Email • Discussion",
+    "file": "sets/wri-bdbdd45c.json"
+  },
+  {
+    "id": "wri-be127d2e",
+    "kind": "writing",
+    "title": "Introduction to Health Economics",
+    "subtitle": "10 BAS • Email • Discussion",
+    "file": "sets/wri-be127d2e.json"
+  },
+  {
+    "id": "wri-cd14eb34",
+    "kind": "writing",
+    "title": "Education 210: Technology and Learning",
+    "subtitle": "10 BAS • Email • Discussion",
+    "file": "sets/wri-cd14eb34.json"
+  },
+  {
+    "id": "wri-e29d9e9c",
+    "kind": "writing",
+    "title": "Transportation Policy and Planning",
+    "subtitle": "10 BAS • Email • Discussion",
+    "file": "sets/wri-e29d9e9c.json"
+  },
+  {
+    "id": "wri-f4e1c52b",
+    "kind": "writing",
+    "title": "Introduction to Local Government",
+    "subtitle": "10 BAS • Email • Discussion",
+    "file": "sets/wri-f4e1c52b.json"
+  },
+  {
+    "id": "wri-f8adc240",
+    "kind": "writing",
+    "title": "Organizational Psychology",
+    "subtitle": "10 BAS • Email • Discussion",
+    "file": "sets/wri-f8adc240.json"
+  },
+  {
+    "id": "wri-f9779355",
+    "kind": "writing",
+    "title": "Arts and Cultural Management",
+    "subtitle": "10 BAS • Email • Discussion",
+    "file": "sets/wri-f9779355.json"
+  }
+]
